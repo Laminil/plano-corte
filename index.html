@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laminil · Plano de Corte e Entregas</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laminil Corte">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html, body { margin: 0; height: 100%; background: #ffffff; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #ffffff; }
+</style>
+</head>
+<body>
+<script>
+// Endereço do app no Google Apps Script. O login (usuário + PIN) acontece dentro do app.
+const APP = 'https://script.google.com/macros/s/AKfycby_zvKaOZ_VYctqzSZMN02p1FHZHKWLfrAqnTcBx9b_C9mpQ0tBca5bF-5RJf0XmoXWGw/exec';
+const f = document.createElement('iframe');
+f.src = APP;
+f.allow = 'geolocation; clipboard-write';
+f.title = 'Plano de Corte e Entregas';
+document.body.appendChild(f);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
